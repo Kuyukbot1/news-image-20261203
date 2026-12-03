@@ -12,10 +12,7 @@ try {
 } catch {
   srcPath = join(process.cwd(), "entry.png");
 }
-const outDir = process.env.OUTPUT_DIR;
-if (!outDir) {
-  throw new Error("OUTPUT_DIR is not set");
-}
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
 
 const bytes = readFileSync(srcPath);
 
